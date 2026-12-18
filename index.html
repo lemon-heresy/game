@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050814">
+  <meta name="description" content="LEMON-HERESY 的游戏厅：一些打开浏览器就能玩的小游戏。">
+  <title>游戏厅 · LEMON-HERESY</title>
+  <link rel="icon" type="image/png" href="zzbkpqh/assets/favicon.png">
+  <style>
+    :root {
+      --ink: #eaf7ff;
+      --muted: #93b7dc;
+      --cyan: #84e9ff;
+      --blue: #3b8cff;
+      --gold: #ffd23f;
+      --orange: #ff8a1f;
+      --panel: rgba(9, 21, 48, .82);
+      --font-cn: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      --font-display: "STHupo", "华文琥珀", "Microsoft YaHei", sans-serif;
+      --font-num: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; margin: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--ink);
+      font-family: var(--font-cn);
+      background:
+        radial-gradient(900px 520px at 82% -8%, rgba(63, 139, 255, .28), transparent 62%),
+        radial-gradient(720px 420px at 4% 26%, rgba(255, 164, 36, .11), transparent 62%),
+        radial-gradient(700px 500px at 50% 110%, rgba(61, 40, 140, .22), transparent 64%),
+        linear-gradient(180deg, #070d22 0%, #03050f 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .55;
+      background-image:
+        radial-gradient(1px 1px at 12% 24%, rgba(170, 220, 255, .8), transparent 100%),
+        radial-gradient(1px 1px at 38% 12%, rgba(170, 220, 255, .6), transparent 100%),
+        radial-gradient(1.5px 1.5px at 72% 28%, rgba(255, 212, 110, .65), transparent 100%),
+        radial-gradient(1px 1px at 88% 62%, rgba(170, 220, 255, .55), transparent 100%),
+        radial-gradient(1px 1px at 24% 78%, rgba(170, 220, 255, .5), transparent 100%),
+        radial-gradient(1.5px 1.5px at 56% 88%, rgba(255, 212, 110, .4), transparent 100%);
+      background-size: 520px 520px, 620px 620px, 740px 740px, 580px 580px, 660px 660px, 820px 820px;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1180px, calc(100% - 44px));
+      margin: 0 auto;
+    }
+
+    /* ---------- header ---------- */
+    header { padding: 30px 0 10px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #2a1300;
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1;
+      background: linear-gradient(145deg, #fff3a6 0%, #ffd23f 42%, #ff8a1f 100%);
+      box-shadow: 0 0 28px rgba(255, 170, 50, .45), 0 6px 0 #7e2a00;
+      transform: rotate(-3deg);
+    }
+
+    .brand-text { display: flex; flex-direction: column; gap: 2px; }
+    .brand-text b { font-family: var(--font-num); font-size: 17px; letter-spacing: .18em; color: #f2fbff; }
+    .brand-text small { font-family: var(--font-num); font-size: 10px; letter-spacing: .38em; color: #7fb8e8; }
+
+    .top-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid rgba(124, 203, 255, .24);
+      border-radius: 10px;
+      background: rgba(5, 14, 36, .5);
+      color: #b6dcfa;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-decoration: none;
+      transition: border-color .18s ease, color .18s ease, transform .18s ease, background .18s ease;
+    }
+
+    .top-link:hover { border-color: rgba(160, 232, 255, .72); color: #fff; transform: translateY(-2px); background: rgba(11, 29, 68, .8); }
+
+    /* ---------- hero intro ---------- */
+    main { flex: 1; }
+
+    .intro { padding: 48px 0 30px; text-align: center; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      color: #a6d5fa;
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124, 214, 255, .65));
+    }
+    .eyebrow::after { transform: scaleX(-1); }
+
+    .intro h1 {
+      margin: 14px 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6.4vw, 78px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: .04em;
+      background: linear-gradient(180deg, #ffffff 0%, #c7f2ff 34%, #6fd2ff 66%, #3185ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: .018em rgba(7, 20, 56, .95);
+      filter: drop-shadow(0 0 26px rgba(72, 162, 255, .32)) drop-shadow(0 6px 0 rgba(2, 7, 24, .55));
+    }
+
+    .intro p {
+      max-width: 33em;
+      margin: 0 auto;
+      color: #a9c9e8;
+      font-size: 14px;
+      line-height: 1.8;
+      letter-spacing: .03em;
+    }
+
+    /* ---------- game card ---------- */
+    .game-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
+      margin: 14px 0 0;
+      overflow: hidden;
+      border: 1px solid rgba(122, 201, 255, .24);
+      border-radius: 24px;
+      background:
+        radial-gradient(820px 420px at 100% 0%, rgba(72, 146, 255, .17), transparent 60%),
+        linear-gradient(160deg, rgba(14, 30, 70, .93) 0%, rgba(7, 16, 42, .96) 54%, rgba(4, 9, 26, .98) 100%);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, .55),
+        0 0 0 1px rgba(255, 255, 255, .035) inset,
+        0 0 90px rgba(55, 135, 255, .09) inset;
+      transition: transform .3s cubic-bezier(.2, .8, .3, 1), border-color .3s ease, box-shadow .3s ease;
+      animation: cardIn .65s cubic-bezier(.2, .8, .3, 1) both;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(139, 226, 255, .52);
+      box-shadow:
+        0 42px 100px rgba(0, 0, 0, .6),
+        0 0 0 1px rgba(255, 255, 255, .05) inset,
+        0 0 120px rgba(55, 135, 255, .15) inset;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(22px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .game-visual {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      background: #07112b;
+    }
+
+    .game-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 50%;
+      display: block;
+      transition: transform .7s cubic-bezier(.2, .8, .3, 1), filter .5s ease;
+      filter: saturate(1.04);
+    }
+
+    .game-card:hover .game-visual img { transform: scale(1.045); filter: saturate(1.12) brightness(1.03); }
+
+    .game-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(4, 9, 26, .06) 0%, transparent 45%, rgba(5, 12, 32, .92) 100%),
+        linear-gradient(180deg, transparent 55%, rgba(4, 9, 26, .35) 100%);
+    }
+
+    .game-number {
+      position: absolute;
+      left: 20px;
+      top: 18px;
+      z-index: 2;
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 9px;
+      background: rgba(3, 9, 24, .66);
+      color: #c7edff;
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      backdrop-filter: blur(8px);
+    }
+
+    .game-badge {
+      position: absolute;
+      left: 20px;
+      bottom: 18px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 219, 114, .52);
+      border-radius: 10px;
+      background: rgba(24, 13, 3, .7);
+      color: #ffeaa4;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      backdrop-filter: blur(8px);
+    }
+
+    .game-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffe066;
+      box-shadow: 0 0 12px #ffb12e;
+    }
+
+    .game-info {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 38px 38px 34px;
+    }
+
+    .game-kicker {
+      margin: 0 0 8px;
+      color: var(--cyan);
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .game-info h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.1vw, 44px);
+      font-weight: 900;
+      line-height: 1.14;
+      letter-spacing: .01em;
+      color: #fff;
+      text-shadow: 0 4px 0 rgba(1, 6, 20, .6), 0 0 26px rgba(84, 178, 255, .27);
+    }
+
+    .game-info h2 span { color: #ffd75c; }
+
+    .game-desc {
+      margin: 16px 0 0;
+      color: #accae9;
+      font-size: 13.5px;
+      line-height: 1.85;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+
+    .tags li {
+      padding: 5px 10px 6px;
+      border: 1px solid rgba(123, 203, 255, .2);
+      border-radius: 999px;
+      background: rgba(4, 13, 35, .52);
+      color: #9fd3f7;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .game-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45em;
+      padding: 13px 26px 15px;
+      border: 2px solid #fff3a8;
+      border-radius: 14px 18px 14px 18px;
+      color: #321500;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-decoration: none;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .55), transparent 42%),
+        linear-gradient(180deg, #fff3a6 0%, #ffd33f 38%, #ff8d20 100%);
+      box-shadow: 0 6px 0 #8a2c00, 0 16px 32px rgba(255, 126, 20, .32), inset 0 2px 0 rgba(255, 255, 255, .85);
+      transform: rotate(-1deg);
+      transition: transform .18s cubic-bezier(.2, .9, .3, 1.3), filter .18s ease, box-shadow .18s ease;
+    }
+
+    .play-btn:hover {
+      transform: translateY(-3px) rotate(-1.8deg) scale(1.035);
+      filter: brightness(1.06);
+      box-shadow: 0 9px 0 #8a2c00, 0 22px 42px rgba(255, 126, 20, .42), inset 0 2px 0 rgba(255, 255, 255, .9);
+    }
+
+    .play-btn:active { transform: translateY(3px) rotate(-.4deg); box-shadow: 0 2px 0 #8a2c00, 0 8px 18px rgba(255, 126, 20, .3); }
+    .play-btn:focus-visible { outline: 3px solid #fff6b8; outline-offset: 4px; }
+
+    .game-note { color: #7da9d3; font-size: 11px; line-height: 1.6; letter-spacing: .03em; }
+
+    /* ---------- more card ---------- */
+    .more {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 18px 0 0;
+      padding: 19px 24px;
+      border: 1px dashed rgba(126, 198, 255, .24);
+      border-radius: 18px;
+      background: rgba(4, 12, 32, .36);
+      color: #80a7d0;
+      font-size: 12px;
+      letter-spacing: .05em;
+    }
+
+    .more strong { display: block; margin-bottom: 4px; color: #c3e3fb; font-size: 13px; letter-spacing: .08em; }
+    .more span { font-family: var(--font-num); color: #5f90bf; letter-spacing: .18em; white-space: nowrap; }
+
+    /* ---------- footer ---------- */
+    footer { padding: 34px 0 26px; }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid rgba(123, 187, 255, .12);
+      color: #6f97c0;
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
+
+    .foot a { color: #9cc9ee; text-decoration: none; }
+    .foot a:hover { color: #fff; text-decoration: underline; }
+    .foot-right { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .game-card, .play-btn, .game-visual img { animation: none !important; transition: none !important; }
+    }
+
+    @media (max-width: 880px) {
+      .intro { padding: 38px 0 24px; }
+      .game-card { grid-template-columns: 1fr; }
+      .game-visual { min-height: 0; aspect-ratio: 16 / 9; }
+      .game-visual::after { background: linear-gradient(180deg, transparent 55%, rgba(5, 12, 32, .88) 100%); }
+      .game-info { padding: 26px 26px 28px; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1180px); }
+      header { padding-top: 20px; }
+      .topbar { align-items: flex-start; }
+      .brand-text b { font-size: 15px; }
+      .top-links { gap: 6px; }
+      .top-link { padding: 7px 10px; font-size: 11px; }
+      .intro h1 { margin-top: 10px; }
+      .intro p { font-size: 13px; }
+      .game-info { padding: 22px 20px 24px; }
+      .game-info h2 { font-size: 32px; }
+      .play-btn { width: 100%; }
+      .game-actions { flex-direction: column; align-items: stretch; }
+      .game-note { text-align: center; }
+      .more { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="./index.html" aria-label="LEMON-HERESY 游戏厅首页">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-text">
+          <b>LEMON-HERESY</b>
+          <small>GAME HUB</small>
+        </span>
+      </a>
+      <nav class="top-links" aria-label="外部链接">
+        <a class="top-link" href="https://github.com/lemon-heresy/game" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="intro" aria-label="游戏厅介绍">
+        <p class="eyebrow">SOME GAMES · SOME FUN</p>
+        <h1>游戏厅</h1>
+        <p>一些打开浏览器就能玩的小游戏。不安装、不登录，点开就开抽。</p>
+      </section>
+
+      <article class="game-card" aria-labelledby="game-title">
+        <a class="game-visual" href="./zzbkpqh/index.html" aria-label="开始游戏：雷电爆裂火箭大鞭子">
+          <img src="./zzbkpqh/screenshots/battle.webp" alt="ZZB 挥舞雷电鞭抽向 PQH 木桩的游戏画面" loading="eager">
+          <span class="game-number">01 / ACTION</span>
+          <span class="game-badge">60 秒极限爆抽</span>
+        </a>
+
+        <div class="game-info">
+          <p class="game-kicker">ZZB VS PQH</p>
+          <h2 id="game-title">雷电爆裂<br><span>火箭大鞭子</span></h2>
+          <p class="game-desc">ZZB 手持雷电火箭鞭，在 60 秒内把 PQH 木桩抽到怀疑木生。按住蓄力、松开爆抽，攒满怒气来一发升天七连。</p>
+          <ul class="tags" aria-label="游戏特色">
+            <li>完美蓄力</li>
+            <li>连击加成</li>
+            <li>奥义演出</li>
+            <li>键盘 / 鼠标 / 触屏</li>
+          </ul>
+          <div class="game-actions">
+            <a class="play-btn" href="./zzbkpqh/index.html">开始爆抽 <span aria-hidden="true">→</span></a>
+            <span class="game-note">无需下载 · 支持全屏<br>音效可在游戏内关闭</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="more">
+        <div><strong>更多游戏，正在路上</strong>这个游戏厅会继续更新。</div>
+        <span>MORE GAMES SOON</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 LEMON-HERESY · 游戏厅</span>
+      <div class="foot-right">
+        <a href="https://github.com/lemon-heresy/game" target="_blank" rel="noopener">GitHub</a>
+        <span>Powered by GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

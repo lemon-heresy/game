@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#040817">
+  <meta name="description" content="雷电爆裂火箭大鞭子：按住蓄力、松开爆抽，60 秒内把 PQH 木桩抽到怀疑木生！">
+  <title>雷电爆裂火箭大鞭子 · ZZB 爆抽 PQH</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" as="image" href="assets/bg.webp">
+  <link rel="preload" as="image" href="assets/zzb-cut.webp">
+  <link rel="preload" as="image" href="assets/pqh-cut.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="game" aria-label="雷电爆裂火箭大鞭子 小游戏">
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <div class="utility" aria-label="游戏设置">
+      <button id="soundBtn" class="icon-btn" type="button" title="音效：开" aria-label="切换音效" aria-pressed="true">
+        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5v5h3.6L13 18.5v-13L7.6 9.5H4z" fill="currentColor" stroke="none"/>
+          <path d="M16.3 8.7a4.8 4.8 0 0 1 0 6.6"/>
+          <path d="M18.9 6a8.6 8.6 0 0 1 0 12"/>
+        </svg>
+        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5v5h3.6L13 18.5v-13L7.6 9.5H4z" fill="currentColor" stroke="none"/>
+          <path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>
+        </svg>
+      </button>
+      <button id="fullBtn" class="icon-btn" type="button" title="全屏" aria-label="切换全屏">
+        <svg class="enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+        </svg>
+        <svg class="exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 开始页 -->
+    <section id="startScreen" class="overlay overlay-start" aria-label="开始界面">
+      <div class="start-rays" aria-hidden="true"></div>
+      <img class="start-art start-zzb" src="assets/zzb-cut.webp" alt="主角 ZZB，举着雷电火箭鞭柄" draggable="false">
+      <div class="start-bubble" aria-hidden="true">等等，先别过来…</div>
+      <img class="start-art start-pqh" src="assets/pqh-cut.webp" alt="写着 PQH 的木桩" draggable="false">
+
+      <div class="start-copy">
+        <div class="kicker"><b>ZZB</b><i>VS</i><b>PQH</b><span>60 秒极限爆抽</span></div>
+        <h1 class="title" aria-label="雷电爆裂火箭大鞭子">
+          <span class="t-line t1">雷电爆裂</span>
+          <span class="t-line t2">火箭大鞭子</span>
+        </h1>
+        <p class="tagline">按住蓄力，松开爆抽。<br>把 PQH 木桩抽到怀疑木生！</p>
+        <div class="start-actions">
+          <button id="startBtn" class="btn btn-primary" type="button" disabled>
+            <span id="startBtnLabel">开抽！</span>
+            <small id="startBtnHint">素材加载中…</small>
+          </button>
+        </div>
+        <div class="controls" aria-label="操作说明">
+          <div class="ctrl"><kbd>空格</kbd><span class="slash">/</span><kbd>左键</kbd><em>按住蓄力 · 松开爆抽</em></div>
+          <div class="ctrl"><kbd>E</kbd><span class="slash">/</span><kbd>右键</kbd><em>满能量放奥义</em></div>
+        </div>
+      </div>
+      <div class="start-foot">电闪雷鸣的赛博道馆 · 一场木桩不想参与的爆抽</div>
+    </section>
+
+    <!-- 结算页 -->
+    <section id="resultScreen" class="overlay overlay-result hidden" aria-live="polite" aria-label="结算界面">
+      <div class="result-card" id="resultCard" data-rank="S">
+        <div class="result-head">
+          <div class="result-id">
+            <span class="result-avatar"><img src="assets/zzb-avatar.webp" alt="ZZB 头像"></span>
+            <span class="result-id-text"><b>ZZB</b><small>雷电鞭术大师</small></span>
+          </div>
+          <div class="result-heading">
+            <div class="result-kicker" id="resKicker">MISSION COMPLETE</div>
+            <h2 id="resTitle">PQH 木桩，击破！</h2>
+          </div>
+          <div class="result-rank" aria-label="评价">
+            <span class="rank-letter" id="resRank">S</span>
+            <span class="rank-name" id="resRankName">雷霆主宰</span>
+          </div>
+        </div>
+        <p class="result-quote" id="resQuote">pqh：我裂开了，但我不服……</p>
+        <div class="result-stats">
+          <div class="stat"><span>用时</span><b id="resTime">--<small>秒</small></b></div>
+          <div class="stat"><span>总伤害</span><b id="resDamage">--</b></div>
+          <div class="stat"><span>最高连击</span><b id="resCombo">--</b></div>
+          <div class="stat"><span>奥义</span><b id="resUlt">--</b></div>
+        </div>
+        <div class="result-actions">
+          <button id="againBtn" class="btn btn-primary btn-again" type="button">
+            <span>再抽亿遍</span><small>ENTER / R</small>
+          </button>
+          <button id="homeBtn" class="btn btn-ghost" type="button">回到首页</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="rotate-hint" aria-hidden="true">
+    <div class="rotate-icon">↻</div>
+    <strong>请横屏游玩</strong>
+    <span>横过手机，鞭子才抽得开</span>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
