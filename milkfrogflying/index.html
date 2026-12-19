@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6c9aa">
+  <meta name="description" content="奶娃的纸飞机：和奶蛙一起，驾驶纸飞机飞过日落云海的 3D 动态网页。">
+  <title>奶娃的纸飞机 · Milk Frog Air</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="奶娃开着纸飞机在日落云海中飞行的 3D 场景"></canvas>
+  <div class="vignette" id="vignette" aria-hidden="true"></div>
+
+  <div class="hud" id="hud">
+    <header class="hud-top">
+      <div class="brand" aria-label="Milk Frog Air">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M5 25.5 42 8 28 41 22 28.5 5 25.5Z" fill="#fffdf4" stroke="#5b2a00" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M42 8 22 28.5 26 37 30.2 28.8 42 8Z" fill="#ffe4a3" stroke="#5b2a00" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M22 28.5 13.5 23.5" stroke="#5b2a00" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>MILK FROG AIR</strong>
+          <small>奶娃的纸飞机</small>
+        </span>
+      </div>
+
+      <div class="hud-right">
+        <div class="stats" aria-label="飞行数据">
+          <div class="stat stat-ring" title="收集到的光环">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="7.2" stroke="#e28a22" stroke-width="3.4"/>
+                <circle cx="12" cy="12" r="7.2" stroke="#ffe07c" stroke-width="1.6"/>
+              </svg>
+            </span>
+            <span class="stat-label">光环</span>
+            <b id="ringCount">0</b>
+          </div>
+          <div class="stat stat-dist" title="本次飞行的航程">
+            <span class="stat-label">航程</span>
+            <b id="distance">0.00</b>
+            <small>km</small>
+          </div>
+        </div>
+        <a id="modelBtn" class="icon-btn" href="?viewer=1" target="_blank" rel="noopener" title="查看纯 3D 模型" aria-label="查看纯 3D 模型">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.8 20 7v10l-8 4.2L4 17V7l8-4.2Z"/>
+            <path d="M4 7l8 4.4L20 7M12 11.4v9.8"/>
+          </svg>
+        </a>
+        <button id="fullBtn" class="icon-btn" type="button" title="全屏" aria-label="切换全屏">
+          <svg class="enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+          </svg>
+          <svg class="exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="intro" id="intro" aria-label="游戏标题">
+      <p class="intro-kicker">MILK FROG · SKY ADVENTURE</p>
+      <h1>奶娃的纸飞机</h1>
+      <p class="intro-sub">和奶蛙一起，飞过日落云海</p>
+    </section>
+
+    <div class="controls-hint" aria-hidden="true">
+      <div class="hint hint-desktop">
+        <span><kbd>鼠标</kbd><span class="sep">/</span><kbd>A</kbd><kbd>D</kbd><span class="hint-text">掌舵</span></span>
+        <span><kbd>空格</kbd><span class="sep">/</span><kbd>按住鼠标</kbd><span class="hint-text">加速</span></span>
+      </div>
+      <div class="hint hint-touch">
+        <span><span class="hint-text">拖动屏幕掌舵</span></span>
+        <span><span class="hint-text">按住右下角加速</span></span>
+      </div>
+    </div>
+
+    <button id="boostBtn" class="boost-btn" type="button" aria-label="按住加速">
+      <span class="boost-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 6.5 11 12l-6 5.5"/>
+          <path d="M12.5 6.5 18.5 12l-6 5.5"/>
+        </svg>
+      </span>
+      <span class="boost-label">按住加速</span>
+    </button>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </div>
+
+  <div class="viewer-ui" id="viewerUI" aria-hidden="true">
+    <div class="viewer-copy">
+      <p class="viewer-kicker">PURE 3D MODEL</p>
+      <h2>奶娃 · 3D 模型</h2>
+      <p class="viewer-sub">拖动旋转 · 滚轮缩放</p>
+    </div>
+    <div class="viewer-bar">
+      <div class="viewer-views" role="group" aria-label="模型视角">
+        <button type="button" data-view="front">正面</button>
+        <button type="button" data-view="side">侧面</button>
+        <button type="button" data-view="back">背面</button>
+      </div>
+      <button type="button" id="viewerSpin" class="is-active" aria-pressed="true">自动旋转</button>
+      <a class="viewer-back" href="index.html">返回游戏</a>
+    </div>
+  </div>
+
+  <div class="fallback hidden" id="fallback">
+    <div>
+      <strong>纸飞机暂时飞不起来</strong>
+      <p>这个页面需要支持 WebGL 的浏览器。请用最新版 Edge、Chrome 或 Safari 打开，并确认硬件加速已开启。</p>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="fallback"><div><strong>需要启用 JavaScript</strong><p>请启用 JavaScript 后再打开奶娃的纸飞机。</p></div></div>
+  </noscript>
+
+  <script src="libs/three.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

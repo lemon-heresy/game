@@ -200,6 +200,8 @@
         0 0 120px rgba(55, 135, 255, .15) inset;
     }
 
+    .game-card + .game-card { margin-top: 26px; }
+
     @keyframes cardIn {
       from { opacity: 0; transform: translateY(22px) scale(.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -464,7 +466,7 @@
       <section class="intro" aria-label="游戏厅介绍">
         <p class="eyebrow">SOME GAMES · SOME FUN</p>
         <h1>游戏厅</h1>
-        <p>一些打开浏览器就能玩的小游戏。不安装、不登录，点开就开抽。</p>
+        <p>一些打开浏览器就能玩的小游戏。不安装、不登录，点开就玩：一个负责爆抽，一个负责飞过日落云海。</p>
       </section>
 
       <article class="game-card" aria-labelledby="game-title">
@@ -491,9 +493,33 @@
         </div>
       </article>
 
+      <article class="game-card" aria-labelledby="milkfrog-title">
+        <a class="game-visual" href="./milkfrogflying/index.html" aria-label="开始游戏：奶娃的纸飞机">
+          <img src="./milkfrogflying/screenshots/boost.webp" alt="奶娃披着红斗篷趴在纸飞机上飞过云海的游戏画面" loading="lazy">
+          <span class="game-number">02 / 3D FLIGHT</span>
+          <span class="game-badge">纯 3D 奶娃 · 红斗篷</span>
+        </a>
+
+        <div class="game-info">
+          <p class="game-kicker">MILK FROG AIR</p>
+          <h2 id="milkfrog-title">奶娃的<br><span>纸飞机</span></h2>
+          <p class="game-desc">一只按三视图建模、披着红斗篷的纯 3D 奶娃站在纸飞机上，飞过日落云海与浮空岛，穿过成串的金色光环。按住加速，他会趴成超人姿势，斗篷在风中扬起。</p>
+          <ul class="tags" aria-label="游戏特色">
+            <li>纯 3D 建模</li>
+            <li>动态红斗篷</li>
+            <li>超人加速姿势</li>
+            <li>键盘 / 鼠标 / 触屏</li>
+          </ul>
+          <div class="game-actions">
+            <a class="play-btn" href="./milkfrogflying/index.html">开始飞行 <span aria-hidden="true">→</span></a>
+            <span class="game-note">无需下载 · 支持全屏<br>右上角可 360° 查看模型</span>
+          </div>
+        </div>
+      </article>
+
       <div class="more">
-        <div><strong>更多游戏，正在路上</strong>这个游戏厅会继续更新。</div>
-        <span>MORE GAMES SOON</span>
+        <div><strong>游戏厅持续更新</strong>已收录「雷电爆裂火箭大鞭子」和「奶娃的纸飞机」，更多小游戏正在路上。</div>
+        <span>2 GAMES &amp; COUNTING</span>
       </div>
     </div>
   </main>
